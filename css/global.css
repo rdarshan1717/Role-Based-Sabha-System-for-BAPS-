@@ -1,0 +1,293 @@
+
+:root {
+    /* Colors */
+    --primary: #3736a1;
+    --primary-light: #4c4ae2;
+    --primary-dark: #2a297a;
+    --accent: #03009d;
+    --secondary: #64748b;
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --text-white: #ffffff;
+    --border: #e2e8f0;
+    
+    /* Elevations */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    --shadow-premium: 0 20px 25px -5px rgba(55, 54, 161, 0.05), 0 10px 10px -5px rgba(55, 54, 161, 0.02);
+    
+    /* Transitions */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius: 12px;
+    --radius-sm: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Custom Scrollbar for Premium Look */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border: 3px solid #f8fafc;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--bg-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-dark);
+}
+
+/* Containers */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    padding-top: calc(var(--header-height) + 24px); /* Account for fixed header */
+    padding-bottom: 80px; /* Space for floating buttons */
+}
+
+/* Cards */
+.card-premium {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    border: 1px solid var(--border);
+}
+
+.card-premium:hover {
+    box-shadow: var(--shadow-premium);
+    transform: translateY(-4px);
+    border-color: rgba(55, 54, 161, 0.1);
+}
+
+/* Buttons */
+.btn-modern {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: var(--primary);
+    color: var(--text-white);
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-modern:hover {
+    background: var(--primary-light);
+    box-shadow: 0 8px 20px rgba(55, 54, 161, 0.25);
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--text-white);
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+.input-modern {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.input-modern:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(55, 54, 161, 0.1);
+}
+
+/* Tables */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.table-modern {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-modern th {
+    background: #f8fafc;
+    padding: 16px;
+    text-align: left;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.table-modern td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+}
+
+.table-modern tr:hover {
+    background: #fdfdfd;
+}
+
+.table-modern tr:last-child td {
+    border-bottom: none;
+}
+
+/* Zebra Striping */
+.table-modern tbody tr:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Badges */
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Floating Action Button (FAB) */
+.fab-main {
+    position: fixed !important;
+    bottom: 32px !important;
+    right: 32px !important;
+    width: 60px !important;
+    height: 60px !important;
+    border-radius: 50% !important;
+    background: var(--primary) !important;
+    color: white !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 24px !important;
+    box-shadow: 0 10px 25px rgba(55, 54, 161, 0.3) !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: var(--transition) !important;
+    z-index: 1000 !important;
+}
+
+.fab-main:hover {
+    transform: scale(1.1) rotate(90deg) !important;
+    background: var(--primary-light) !important;
+    box-shadow: 0 15px 35px rgba(55, 54, 161, 0.45) !important;
+}
+
+.fab-main i {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .main-container {
+        padding: 16px;
+        padding-top: calc(var(--header-height) + 16px);
+        padding-bottom: 120px; /* Space for FAB overlap */
+    }
+
+    .card-premium {
+        padding: 16px;
+    }
+
+    .table-modern th, 
+    .table-modern td {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .fab-main {
+        bottom: 24px !important;
+        right: 20px !important;
+        width: 54px !important;
+        height: 54px !important;
+        font-size: 20px !important;
+    }
+
+    h1 { font-size: 26px !important; }
+}
+
+@media (max-width: 480px) {
+    .table-modern th:nth-child(3), 
+    .table-modern td:nth-child(3) {
+        display: none; 
+    }
+    
+    .btn-modern {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+}
